@@ -6,6 +6,23 @@ suit [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `storage/bucket` : variable et output `encryption_mode` (défaut `null` : le mode
+  existant est conservé, `none` à la création, et le vrai mode d'un bucket
+  importé ; `sse_c` = clé fournie par le client à chaque requête, que CETIC ne connaît
+  pas et ne peut pas récupérer) (cetic-cloud-platform#1995). Choisi à la
+  création : fixer une valeur différente de l'existante remplace le bucket et
+  supprime ses fichiers ; copiez-les d'abord. Un bucket
+  `sse_c` est toujours privé : `is_public = true` est refusé au plan.
+  Suppose la version du provider qui ajoute `encryption_mode` (supposée
+  `>= 7.8.0`, à confirmer à la publication).
+  **Exigence de version : ce module exige désormais le provider
+  `cetic-group/ccp` `>= 7.8.0`** (au lieu de `>= 7.6.0`) ; les utilisateurs d'un
+  provider plus ancien doivent rester sur la version précédente du module. Les
+  autres modules et landing zones déclarent toujours `>= 7.5.0` : l'entrée
+  0.39.0 (alignement « sur toutes les déclarations ») ne vaut plus pour ce
+  module.
 ### Fixed (cetic-cloud-platform#2004)
 
 - `managed/k8s-cluster` : `os_template_key` vaut par défaut la clé dérivée de

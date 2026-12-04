@@ -48,7 +48,7 @@ module "uploads" {
 }
 ```
 
-Ce module exige le provider `cetic-group/ccp` **`>= 7.6.0`**. Sans `cors_rules`,
+Ce module exige le provider `cetic-group/ccp` **`>= 7.8.0`**. Sans `cors_rules`,
 une configuration CORS posée depuis la console ou le CLI n'est pas modifiée.
 
 ## Versionnage
@@ -88,7 +88,7 @@ module "documents" {
   l'annonce par un avertissement. Les versions anciennes occupent de la place
   jusqu'à leur expiration.
 
-Le versionnage exige le provider `cetic-group/ccp` **`>= 7.5.0`** (ce module : `>= 7.6.0`).
+Le versionnage exige le provider `cetic-group/ccp` **`>= 7.5.0`** (ce module : `>= 7.8.0`).
 
 ## Client-supplied key (`encryption_mode`)
 
@@ -119,7 +119,7 @@ module "vault" {
   starting with a letter); the list of accepted modes is validated by the API.
 
 Requires the provider release that adds `encryption_mode` (assumed
-`cetic-group/ccp` **`>= 7.6.0`**).
+`cetic-group/ccp` **`>= 7.8.0`**).
 
 ## Inputs
 

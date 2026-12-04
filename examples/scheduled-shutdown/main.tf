@@ -15,7 +15,7 @@ terraform {
   required_providers {
     ccp = {
       source  = "cetic-group/ccp"
-      version = ">= 7.5.0"
+      version = ">= 7.6.0"
     }
   }
 }
@@ -114,10 +114,11 @@ module "vmss_schedule" {
 module "k8s" {
   source = "../../modules/managed/k8s-cluster"
 
-  name    = "sched-demo-cluster"
-  region  = "RNN"
-  vpc_id  = module.vpc.vpc_id
-  vnet_id = module.vpc.vnet_ids.main
+  name        = "sched-demo-cluster"
+  region      = "RNN"
+  vpc_id      = module.vpc.vpc_id
+  vnet_id     = module.vpc.vnet_ids.main
+  k8s_version = "1.34.8" # cf. data.ccp_k8s_templates
 
   additional_pools = {
     ci = {

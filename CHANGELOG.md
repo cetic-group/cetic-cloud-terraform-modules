@@ -6,6 +6,12 @@ suit [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.41.0]
+
+Provider `cetic-group/ccp` **`>= 7.6.0`** inchangé. Corrections du module
+`managed/k8s-cluster` relevées par cetic-cloud-platform#2004 ; **breaking** :
+`k8s_version` devient requis (voir *Changed*).
+
 ### Fixed (cetic-cloud-platform#2004)
 
 - `managed/k8s-cluster` : `os_template_key` vaut par défaut la clé dérivée de

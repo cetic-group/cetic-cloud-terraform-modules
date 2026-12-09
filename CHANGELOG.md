@@ -15,14 +15,16 @@ suit [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   création : fixer une valeur différente de l'existante remplace le bucket et
   supprime ses fichiers ; copiez-les d'abord. Un bucket
   `sse_c` est toujours privé : `is_public = true` est refusé au plan.
-  Suppose la version du provider qui ajoute `encryption_mode` (supposée
-  `>= 7.9.0`, prochaine version mineure, à confirmer à la publication).
-  **Exigence de version : ce module exige désormais le provider
-  `cetic-group/ccp` `>= 7.9.0`** (au lieu de `>= 7.6.0`) ; les utilisateurs d'un
-  provider plus ancien doivent rester sur la version précédente du module. Les
-  autres modules et landing zones déclarent toujours `>= 7.5.0` : l'entrée
-  0.39.0 (alignement « sur toutes les déclarations ») ne vaut plus pour ce
-  module.
+
+### Changed
+
+- `storage/bucket` : ce module exige désormais le provider `cetic-group/ccp`
+  `>= 7.9.0` (au lieu de `>= 7.6.0`), la version qui ajoute `encryption_mode`
+  (supposée `>= 7.9.0`, prochaine version mineure, à confirmer à la publication) ;
+  les utilisateurs d'un provider plus ancien doivent rester sur la version
+  précédente du module. Les autres modules et landing zones déclarent toujours
+  `>= 7.6.0` : l'entrée 0.40.0 (plancher 7.6.0 « sur toutes les déclarations »)
+  ne vaut plus pour ce module.
 
 ## [0.41.0]
 

@@ -48,7 +48,7 @@ module "uploads" {
 }
 ```
 
-Ce module exige le provider `cetic-group/ccp` **`>= 7.6.0`**. Sans `cors_rules`,
+Ce module exige le provider `cetic-group/ccp` **`>= 7.9.0`**. Sans `cors_rules`,
 une configuration CORS posée depuis la console ou le CLI n'est pas modifiée.
 
 ## Versionnage
@@ -88,7 +88,40 @@ module "documents" {
   l'annonce par un avertissement. Les versions anciennes occupent de la place
   jusqu'à leur expiration.
 
-Le versionnage exige le provider `cetic-group/ccp` **`>= 7.5.0`**.
+Le versionnage exige le provider `cetic-group/ccp` **`>= 7.5.0`** (ce module : `>= 7.9.0`).
+
+## Clé fournie par le client (`encryption_mode`)
+
+Par défaut (`encryption_mode = null`, attribut omis) le mode existant est
+conservé : un nouveau bucket n'a pas de clé fournie par le client (`none`), et un
+bucket importé garde son vrai mode. Avec `sse_c`, **vous** fournissez la clé de
+chiffrement à chaque requête de lecture et d'écriture :
+
+```hcl
+module "vault" {
+  source = "github.com/cetic-group/cetic-cloud-terraform-modules//modules/storage/bucket?ref=vX.Y.Z"
+
+  name            = "acme-confidential"
+  region          = "RNN"
+  encryption_mode = "sse_c"
+}
+```
+
+- **CETIC ne connaît jamais votre clé et ne peut pas la récupérer.** Si vous la
+  perdez, les fichiers sont perdus définitivement. Conservez-la dans votre propre
+  gestionnaire de secrets.
+- **Le mode est choisi à la création et ne peut pas être changé.** Modifier
+  `encryption_mode` remplace le bucket et **supprime tous ses fichiers** :
+  copiez-les d'abord.
+- **Un tel bucket est toujours privé.** Avec `sse_c`, `is_public = true` est
+  refusé au plan. La règle ne vise que `sse_c`, car le module ne sait pas quels
+  autres modes (le cas échéant) exigent une clé client ; l'API valide les valeurs
+  acceptées.
+- Le format est vérifié localement (lettres minuscules, chiffres, underscores,
+  commençant par une lettre) ; la liste des modes acceptés est validée par l'API.
+
+Exige la version du provider qui ajoute `encryption_mode` (supposée
+`cetic-group/ccp` **`>= 7.9.0`**).
 
 ## Inputs
 
@@ -100,6 +133,7 @@ Le versionnage exige le provider `cetic-group/ccp` **`>= 7.5.0`**.
 | `scoped_keys` | map(object({access_level})) | no | `{}` | `read` / `write` / `readwrite` / `full`. |
 | `cors_rules` | list(object) | no | `[]` | Règles CORS (origines, méthodes, en-têtes, durée). Vide = CORS non géré. Voir ci-dessous. |
 | `versioning` | object({status, noncurrent_version_expiration_days}) | no | `null` | Versionnage (`Enabled` / `Suspended`, durée 1–3650 j). `null` = non géré. Voir ci-dessus. |
+| `encryption_mode` | string | no | `null` | `none` or `sse_c` (key supplied by you; private bucket only). `null` keeps the existing mode (`none` on creation). Fixed at creation; changing it replaces the bucket and deletes its files. See above. |
 | `tags` | list(string) | no | `[]` | |
 
 ## Outputs
@@ -109,6 +143,7 @@ Le versionnage exige le provider `cetic-group/ccp` **`>= 7.5.0`**.
 | `id` | no | UUID. |
 | `name` | no | Nom. |
 | `endpoint_url` | no | Endpoint S3. |
+| `encryption_mode` | no | Encryption mode of the bucket. |
 | `versioning` | no | Versionnage géré (`status`, `noncurrent_version_expiration_days`), ou `null`. |
 | `access_key` | no | Master access key. |
 | `scoped_keys` | **yes** | Map de creds par label. |

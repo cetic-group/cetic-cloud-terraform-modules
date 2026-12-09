@@ -124,3 +124,24 @@ variable "versioning" {
     error_message = "versioning.noncurrent_version_expiration_days doit être un nombre entier de jours entre 1 et 3650."
   }
 }
+
+variable "encryption_mode" {
+  description = <<-EOT
+    Mode de chiffrement du bucket. `null` par défaut : le mode existant est
+    conservé (`none`, sans clé fournie par le client, pour un nouveau bucket).
+
+    - Choisi à la création et non modifiable : le changer remplace le bucket et
+      supprime tous ses fichiers. Copiez-les d'abord.
+    - `sse_c` : la clé de chiffrement est fournie par vous à chaque requête de
+      lecture et d'écriture. CETIC ne la connaît pas et ne peut pas la
+      récupérer : une clé perdue signifie des fichiers perdus définitivement.
+      Un tel bucket est toujours privé (`is_public` doit rester `false`).
+  EOT
+  type        = string
+  default     = null
+
+  validation {
+    condition     = var.encryption_mode == null || can(regex("^[a-z][a-z0-9_]*$", var.encryption_mode))
+    error_message = "encryption_mode doit commencer par une lettre minuscule et ne contenir que des lettres minuscules, chiffres et underscores (ex. \"none\", \"sse_c\")."
+  }
+}

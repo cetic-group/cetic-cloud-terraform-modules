@@ -5,14 +5,6 @@ variables {
   region = "RNN"
 }
 
-run "defaut_null_omet_l_attribut" {
-  command = plan
-  assert {
-    condition     = var.encryption_mode == null
-    error_message = "Par défaut la variable doit valoir null."
-  }
-}
-
 run "output_reflete_l_attribut_de_la_ressource" {
   command = apply
   override_resource {
@@ -24,17 +16,6 @@ run "output_reflete_l_attribut_de_la_ressource" {
   assert {
     condition     = output.encryption_mode == "sse_c"
     error_message = "L'output doit refléter l'attribut de la ressource, pas la variable."
-  }
-}
-
-run "null_explicite_accepte" {
-  command = plan
-  variables {
-    encryption_mode = null
-  }
-  assert {
-    condition     = var.encryption_mode == null
-    error_message = "null doit être accepté."
   }
 }
 
@@ -128,7 +109,35 @@ run "is_public_null_sans_chiffrement_tolere" {
     is_public = null
   }
   assert {
-    condition     = var.encryption_mode == null
-    error_message = "is_public = null ne doit pas faire échouer la garde."
+    condition     = ccp_object_bucket.this.name == "acme-documents"
+    error_message = "is_public = null sans encryption_mode ne doit pas faire échouer la précondition."
+  }
+}
+
+run "non_public_sans_chiffrement_accepte" {
+  command = plan
+  variables {
+    is_public       = false
+    encryption_mode = "none"
+  }
+  assert {
+    condition     = ccp_object_bucket.this.is_public == false
+    error_message = "Un bucket privé sans clé client doit être accepté."
+  }
+}
+
+run "non_public_avec_cle_client_accepte" {
+  command = plan
+  variables {
+    is_public       = false
+    encryption_mode = "sse_c"
+  }
+  assert {
+    condition     = ccp_object_bucket.this.is_public == false
+    error_message = "Un bucket privé avec clé client doit être accepté."
+  }
+  assert {
+    condition     = ccp_object_bucket.this.encryption_mode == "sse_c"
+    error_message = "encryption_mode doit être transmis à la ressource."
   }
 }

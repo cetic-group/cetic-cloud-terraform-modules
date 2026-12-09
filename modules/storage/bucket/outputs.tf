@@ -12,7 +12,7 @@ output "endpoint_url" {
 }
 
 output "encryption_mode" {
-  description = "Encryption mode of the bucket (`none` or `sse_c`)."
+  description = "Mode de chiffrement du bucket (`none` ou `sse_c`)."
   value       = ccp_object_bucket.this.encryption_mode
 }
 

@@ -90,11 +90,12 @@ module "documents" {
 
 Le versionnage exige le provider `cetic-group/ccp` **`>= 7.5.0`** (ce module : `>= 7.9.0`).
 
-## Client-supplied key (`encryption_mode`)
+## Clé fournie par le client (`encryption_mode`)
 
-By default (`encryption_mode = null`, attribute omitted) the existing mode is kept: a new bucket has no customer-supplied key (`none`), and an imported bucket keeps its real mode. The bucket has no customer-supplied key.
-With `sse_c`, **you** supply the encryption key on every read and write
-request:
+Par défaut (`encryption_mode = null`, attribut omis) le mode existant est
+conservé : un nouveau bucket n'a pas de clé fournie par le client (`none`), et un
+bucket importé garde son vrai mode. Avec `sse_c`, **vous** fournissez la clé de
+chiffrement à chaque requête de lecture et d'écriture :
 
 ```hcl
 module "vault" {
@@ -106,19 +107,20 @@ module "vault" {
 }
 ```
 
-- **CETIC never knows your key and cannot recover it.** If you lose it, the
-  files are lost for good. Keep it in your own secret store.
-- **The mode is chosen at creation and cannot be changed.** Changing
-  `encryption_mode` replaces the bucket and **deletes all its files**: copy
-  them first.
-- **Such a bucket is always private.** With `sse_c`, `is_public = true` is
-  refused at plan time. The rule is applied to `sse_c` only, because the module
-  does not know which other modes (if any) need a client key; the API validates
-  the accepted values.
-- The format is checked locally (lowercase letters, digits, underscores,
-  starting with a letter); the list of accepted modes is validated by the API.
+- **CETIC ne connaît jamais votre clé et ne peut pas la récupérer.** Si vous la
+  perdez, les fichiers sont perdus définitivement. Conservez-la dans votre propre
+  gestionnaire de secrets.
+- **Le mode est choisi à la création et ne peut pas être changé.** Modifier
+  `encryption_mode` remplace le bucket et **supprime tous ses fichiers** :
+  copiez-les d'abord.
+- **Un tel bucket est toujours privé.** Avec `sse_c`, `is_public = true` est
+  refusé au plan. La règle ne vise que `sse_c`, car le module ne sait pas quels
+  autres modes (le cas échéant) exigent une clé client ; l'API valide les valeurs
+  acceptées.
+- Le format est vérifié localement (lettres minuscules, chiffres, underscores,
+  commençant par une lettre) ; la liste des modes acceptés est validée par l'API.
 
-Requires the provider release that adds `encryption_mode` (assumed
+Exige la version du provider qui ajoute `encryption_mode` (supposée
 `cetic-group/ccp` **`>= 7.9.0`**).
 
 ## Inputs

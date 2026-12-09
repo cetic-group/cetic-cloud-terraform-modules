@@ -16,13 +16,20 @@ suit [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   supprime ses fichiers ; copiez-les d'abord. Un bucket
   `sse_c` est toujours privé : `is_public = true` est refusé au plan.
   Suppose la version du provider qui ajoute `encryption_mode` (supposée
-  `>= 7.8.0`, à confirmer à la publication).
+  `>= 7.9.0`, prochaine version mineure, à confirmer à la publication).
   **Exigence de version : ce module exige désormais le provider
-  `cetic-group/ccp` `>= 7.8.0`** (au lieu de `>= 7.6.0`) ; les utilisateurs d'un
+  `cetic-group/ccp` `>= 7.9.0`** (au lieu de `>= 7.6.0`) ; les utilisateurs d'un
   provider plus ancien doivent rester sur la version précédente du module. Les
   autres modules et landing zones déclarent toujours `>= 7.5.0` : l'entrée
   0.39.0 (alignement « sur toutes les déclarations ») ne vaut plus pour ce
   module.
+
+## [0.41.0]
+
+Provider `cetic-group/ccp` **`>= 7.6.0`** inchangé. Corrections du module
+`managed/k8s-cluster` relevées par cetic-cloud-platform#2004 ; **breaking** :
+`k8s_version` devient requis (voir *Changed*).
+
 ### Fixed (cetic-cloud-platform#2004)
 
 - `managed/k8s-cluster` : `os_template_key` vaut par défaut la clé dérivée de
